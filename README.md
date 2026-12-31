@@ -52,6 +52,5 @@ Final Label Volume (0/1/2/3, 240×240×155) ──► 1-indexed C-order RLE (Id,
 
 - **`test_raw.py`** — Runs the 15-model `U1 → U2 → U3` cascade, aligns predictions to native volume shapes, caches probability bundles (`raw_ensemble_eval/probs/`), and scores outputs on the official 85-point rubric (`WT /20`, `TC /20`, `ET /25`, lesion sensitivity `/10`, FP control `/10`).
 - **`post_process.py`** — Builds MRI-derived brain context (`build_brain_context`), executes staged `U1→U2→U3` gating (`gate1_wt_to_u2`, `gate2_tc_to_u3`, `gate3_et_to_out`), and assembles cleaned `TC`/`ET` labels with rescue logic (`assemble_final`). Retains `+0.25` pts on `ET` (`23.01` vs. `22.76`) relative to plain 3D `TC`/`ET` hysteresis.
-- **`test_ft_pp_compare.py`** — Offline paired evaluator applying the `W40 wk1 lg500 mp65` WT filter alongside `post_process.py` TC/ET labels (`hyb_wk1_our`), generating per-case CSVs, summary tables, and comparison plots.
 
 ---

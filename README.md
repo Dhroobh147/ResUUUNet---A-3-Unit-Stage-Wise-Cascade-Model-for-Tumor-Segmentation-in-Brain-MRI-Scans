@@ -55,13 +55,9 @@ Final Label Volume (0/1/2/3, 240×240×155) ──► 1-indexed C-order RLE (Id,
 
 ---
 
-### Evaluation
-
-The pipeline was tested on **115 unseen patient scans**. The rubric was as follows:-
-
 ## Evaluation Rubric (85-Point Scale)
 
-Predictions are evaluated per case across $N$ volumes ($240 \times 240 \times 155$ voxels, enforcing strict nesting $\text{ET} \subseteq \text{TC} \subseteq \text{WT}$) using the following additive 85-point score:
+The pipeline was tested on **115 unseen patient scans**. Predictions are evaluated per case across $N$ volumes ($240 \times 240 \times 155$ voxels, enforcing strict nesting $\text{ET} \subseteq \text{TC} \subseteq \text{WT}$) using the following additive 85-point score:
 
 $$S_{85} = \underbrace{S_{\text{WT}} + S_{\text{TC}} + S_{\text{ET}}}_{S_{65} \;\in\; [0,\,65]} + \underbrace{S_{\text{Sens}}}_{\in\; [0,\,10]} + \underbrace{S_{\text{FP}}}_{\in\; [0,\,10]}$$
 
